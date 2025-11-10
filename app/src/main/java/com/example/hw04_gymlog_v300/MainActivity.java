@@ -88,15 +88,15 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        loginUser();
-        invalidateOptionsMenu();
 
+        repository= GymLogRepository.getRepository(getApplication());
+        loginUser();
         if(loggedInUserId == -1){
             Intent intent = LoginActivity.LoginIntentFactory(getApplicationContext());
             startActivity(intent);
+            finish();
+            return;
         }
-
-        repository= GymLogRepository.getRepository(getApplication());
         updateDisplay();
         binding.logButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -112,12 +112,26 @@ public class MainActivity extends AppCompatActivity {
                 updateDisplay();
             }
         });
+        invalidateOptionsMenu();
+
+
+
+
+
+
+
+
+
+
     }
 
     private void loginUser() {
         // TODO
-        User user=new User("Archit","Password");
+
         loggedInUserId=getIntent().getIntExtra(MAIN_ACTIVITY_USER_ID,-1);
+        if (loggedInUserId != -1){
+            this.user=new User("Archit","Password");
+        }
 
 
     }
