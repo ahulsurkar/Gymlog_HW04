@@ -17,12 +17,14 @@ public class GymLog {
     private double Weight;
     private int reps;
     private LocalDateTime date;
+    private int userId;
     public GymLog() {}
 
-    public GymLog(String exercise, double weight, int reps) {
+    public GymLog(String exercise, double weight, int reps,int userId) {
         Exercise = exercise;
         Weight = weight;
         this.reps = reps;
+        this.userId=userId;
         date= LocalDateTime.now();
     }
 
@@ -66,16 +68,17 @@ public class GymLog {
         this.date = date;
     }
 
+
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof GymLog)) return false;
-        GymLog gymLog = (GymLog) o;
-        return id == gymLog.id && Double.compare(Weight, gymLog.Weight) == 0 && reps == gymLog.reps && Objects.equals(Exercise, gymLog.Exercise) && Objects.equals(date, gymLog.date);
+        if (o == null || getClass() != o.getClass()) return false;
+        GymLog log = (GymLog) o;
+        return id == log.id && Double.compare(Weight, log.Weight) == 0 && reps == log.reps && userId == log.userId && Objects.equals(Exercise, log.Exercise) && Objects.equals(date, log.date);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, Exercise, Weight, reps, date);
+        return Objects.hash(id, Exercise, Weight, reps, date, userId);
     }
 
     @Override
@@ -85,5 +88,14 @@ public class GymLog {
                 "reps:" + reps + '\n' +
                 "date:" + date.toString() + '\n' +
                 "=-=-=-=-=-=\n";
+    }
+
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 }
