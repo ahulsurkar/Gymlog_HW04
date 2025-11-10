@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">HW04_Gymlog_V3.0.0</string>
+    <string name="nothing_to_show_time_to_hit_the_gym">Nothing to show, time to hit the gym!</string>
 </resources>

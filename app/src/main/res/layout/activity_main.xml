@@ -7,15 +7,23 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/logDisplayTextView"
+    <ScrollView
+        android:id="@+id/logDisplayScrollView"
         android:layout_width="0dp"
         android:layout_height="200dp"
-        android:text="Hello World!"
-        android:padding="8dp"
+        android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/logDisplayTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="Hello World!" />
+
+    </ScrollView>
 
     <TextView
         android:id="@+id/exerciseLabelTextView"
@@ -25,7 +33,7 @@
         android:text="Exercise"
         android:textSize="24sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/logDisplayTextView" />
+        app:layout_constraintTop_toBottomOf="@+id/logDisplayScrollView" />
 
     <EditText
         android:id="@+id/exerciseEditText"

@@ -80,12 +80,10 @@ public class GymLog {
 
     @Override
     public String toString() {
-        return "GymLog{" +
-                "id=" + id +
-                ", Exercise='" + Exercise + '\'' +
-                ", Weight=" + Weight +
-                ", reps=" + reps +
-                ", date=" + date +
-                '}';
+        return Exercise + '\n' +
+                "weight: " + Weight + '\n' +
+                "reps:" + reps + '\n' +
+                "date:" + date.toString() + '\n' +
+                "=-=-=-=-=-=\n";
     }
 }
