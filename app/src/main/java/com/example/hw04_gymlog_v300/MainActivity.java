@@ -1,5 +1,7 @@
 package com.example.hw04_gymlog_v300;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -14,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
+    private static final String MAIN_ACTIVITY_USER_ID = "com.example.hw04_gymlog_v300.MAIN_ACTIVITY_USER_ID";
     private ActivityMainBinding binding;
     private GymLogRepository repository;
     public static final String TAG = "GYMLOG";
@@ -30,6 +33,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        loginUser();
+
+        if(loggedInUserId == -1){
+            Intent intent = LoginActivity.LoginIntentFactory(getApplicationContext());
+            startActivity(intent);
+        }
 
         repository= GymLogRepository.getRepository(getApplication());
         updateDisplay();
@@ -47,6 +56,17 @@ public class MainActivity extends AppCompatActivity {
                 updateDisplay();
             }
         });
+    }
+
+    private void loginUser() {
+        // TODO
+        loggedInUserId=getIntent().getIntExtra(MAIN_ACTIVITY_USER_ID,-1);
+    }
+
+    static Intent mainactivityIntentFactory(Context context, int UserId){
+            Intent intent=new Intent(context, MainActivity.class);
+            intent.putExtra(MAIN_ACTIVITY_USER_ID,UserId);
+            return intent;
     }
 
     private void insertGymLogRecord(){
