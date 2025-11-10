@@ -1,14 +1,22 @@
 package com.example.hw04_gymlog_v300;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.hw04_gymlog_v300.database.Entities.GymLog;
+import com.example.hw04_gymlog_v300.database.Entities.User;
 import com.example.hw04_gymlog_v300.database.GymLogRepository;
 import com.example.hw04_gymlog_v300.databinding.ActivityMainBinding;
 
@@ -20,13 +28,60 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private GymLogRepository repository;
     public static final String TAG = "GYMLOG";
-
+    private User user;
     String mExercise = "";
     double mWeight = 0.0;
     int mReps = 0;
 
-    int loggedInUserId=-1;
+    private int loggedInUserId=-1;
 
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater=getMenuInflater();
+        inflater.inflate(R.menu.logout_menu,menu);
+        return true;
+    }
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        MenuItem item = menu.findItem(R.id.logoutMenuItem);
+
+        item.setVisible(true);
+
+        item.setTitle(user.getUsername());
+        item.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(@NonNull MenuItem menuItem) {
+
+                showLogoutDialog();
+                return false;
+            }
+        });
+        return true;
+    }
+    private void showLogoutDialog(){
+        AlertDialog.Builder alertbuilder= new AlertDialog.Builder(MainActivity.this);
+        final AlertDialog alertDialog= alertbuilder.create();
+        alertbuilder.setTitle("Logout?");
+        alertbuilder.setPositiveButton("Logout", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                logout();
+            }
+        });
+
+        alertbuilder.setNegativeButton("cancel", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                alertDialog.dismiss();
+            }
+        });
+        alertbuilder.create().show();
+    }
+
+    private void logout() {
+        startActivity(LoginActivity.LoginIntentFactory(getApplicationContext()));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +89,7 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         loginUser();
+        invalidateOptionsMenu();
 
         if(loggedInUserId == -1){
             Intent intent = LoginActivity.LoginIntentFactory(getApplicationContext());
@@ -60,7 +116,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void loginUser() {
         // TODO
+        User user=new User("Archit","Password");
         loggedInUserId=getIntent().getIntExtra(MAIN_ACTIVITY_USER_ID,-1);
+
+
     }
 
     static Intent mainactivityIntentFactory(Context context, int UserId){
